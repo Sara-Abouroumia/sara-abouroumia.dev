@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import { ExpandableBullets } from "@/components/expandable-bullets";
+import { ExternalChip } from "@/components/external-link";
 import { OrgLogo } from "@/components/org-logo";
-import type { Company } from "@/content/experience";
+import type { Company, Position } from "@/content/experience";
 
 const MONTHS = [
   "jan",
@@ -60,14 +61,14 @@ export function formatDuration(start: string, end: string): string | null {
 
 /** Total tenure across every position held at one company. */
 function companyTenure(company: Company): string | null {
-  const starts = company.positions.map((p) => p.start);
-  const ends = company.positions.map((p) => p.end);
-  // Positions are listed newest first, so the span runs from the last start
-  // to the first end.
-  return formatDuration(
-    starts[starts.length - 1],
-    ends.includes("Present") ? "Present" : ends[0],
-  );
+  // The earliest start and the latest end, found by date rather than by list
+  // position: concurrent roles (İTÜ's) are ordered by importance, not by
+  // date, so "the last one listed started first" no longer holds.
+  const byDate = (a: string, b: string) =>
+    (parseMonth(a)?.getTime() ?? 0) - (parseMonth(b)?.getTime() ?? 0);
+  const starts = company.positions.map((p) => p.start).sort(byDate);
+  const ends = company.positions.map((p) => p.end).sort(byDate);
+  return formatDuration(starts[0], ends[ends.length - 1]);
 }
 
 /**
@@ -114,6 +115,19 @@ function Row({
  * line actually means continuity. Whitespace alone separates them.
  */
 const ENTRY_GAP = "mt-8";
+
+/**
+ * The "Listed on İTÜ ↗" link under a role, to an outside page that confirms
+ * it. A compact boxed button rather than underlined text, so the evidence is
+ * easy to spot and to hit with a thumb, without growing past one line.
+ */
+function ProofLink({ proof }: { proof: NonNullable<Position["proof"]> }) {
+  return (
+    <p className="mt-2">
+      <ExternalChip href={proof.href}>{proof.label}</ExternalChip>
+    </p>
+  );
+}
 
 function DateLine({
   start,
@@ -180,9 +194,15 @@ export function ExperienceTimeline({
                   {role.location ?? company.location}
                 </p>
               ) : null}
-              <div className="mt-3">
-                <ExpandableBullets bullets={role.bullets} maxLines={maxLines} />
-              </div>
+              {role.proof ? <ProofLink proof={role.proof} /> : null}
+              {role.bullets.length > 0 ? (
+                <div className="mt-3">
+                  <ExpandableBullets
+                    bullets={role.bullets}
+                    maxLines={maxLines}
+                  />
+                </div>
+              ) : null}
             </Row>
           );
         }
@@ -234,12 +254,17 @@ export function ExperienceTimeline({
                   {role.location ? (
                     <p className="text-muted text-sm">{role.location}</p>
                   ) : null}
-                  <div className="mt-2.5">
-                    <ExpandableBullets
-                      bullets={role.bullets}
-                      maxLines={maxLines}
-                    />
-                  </div>
+                  {role.proof ? <ProofLink proof={role.proof} /> : null}
+                  {/* No bullets, no block: an empty list would still leave
+                      its top margin as a gap under the dates. */}
+                  {role.bullets.length > 0 ? (
+                    <div className="mt-2.5">
+                      <ExpandableBullets
+                        bullets={role.bullets}
+                        maxLines={maxLines}
+                      />
+                    </div>
+                  ) : null}
                 </Row>
               ))}
             </ol>

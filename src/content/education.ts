@@ -9,6 +9,12 @@ export type Education = {
   /** Square logo in public/logos/. Falls back to a monogram when unset. */
   logo?: string;
   /**
+   * A different file for the header, where the logo sits in a row of round
+   * marks instead of in the square-tile column of the timeline. Falls back
+   * to `logo`.
+   */
+  headerLogo?: string;
+  /**
    * The facts that are not courses: thesis, supervisor, capstone. Rendered as bullets, the same as an experience entry.
    */
   details?: string[];
@@ -18,6 +24,20 @@ export type Education = {
    * for keywords, and every course that is not one dilutes the ones that are.
    */
   coursework?: string[];
+  /**
+   * A named scholarship held during the degree. While the degree is current,
+   * <CurrentAffiliations /> shows it in the header as its own row, under the
+   * institution: the sponsor's logo beside `title`.
+   */
+  scholarship?: {
+    title: string;
+    /** The sponsor, for the logo's accessible name. */
+    org: string;
+    /** Square logo in public/logos/. */
+    logo?: string;
+    /** An official page that confirms it. Makes the header row a link. */
+    href?: string;
+  };
 };
 
 /** Reverse-chronological: the current degree leads. */
@@ -25,14 +45,30 @@ export const education: Education[] = [
   {
     institution: "Istanbul Technical University",
     degree: "M.S. in Computer Engineering (with thesis)",
-    logo: "/logos/itu.png",
+    // The seal on the white tile, like every logo in the timeline; in the
+    // header, the round badge, to pair with the round Turkcell mark.
+    logo: "/logos/itu-crest.png",
+    headerLogo: "/logos/itu-badge.png",
     start: "Jul. 2026",
     end: "Present",
     location: "İstanbul, Türkiye",
     details: [
       "Thesis on using AI to address cybersecurity threats, with an emphasis on intrusion detection and network security",
       "Supervised by Prof. Dr. Abdul Halim Zaim",
+      // The honour sits with the degree; the work it funds is under
+      // Experience, as the Turkcell Funded Researcher role.
+      "Turkcell Research Scholar: scholarship funded by Turkcell under its agreement with İTÜ",
     ],
+    scholarship: {
+      title: "Turkcell Research Scholar",
+      org: "Turkcell",
+      // Cropped square from turkcell_logo.png, the original, whose wide
+      // canvas would shrink the mark to a dot in a square tile. Transparent,
+      // and Turkcell yellow holds up on both themes, so no white tile.
+      logo: "/logos/turkcell-symbol.png",
+      // The İTÜ staff page listing the Turkcell funded researchers.
+      href: "https://bbf.itu.edu.tr/en/staff/turkcell-research-assistants",
+    },
     // "Current courses" on the CV: the degree is in its first term.
     coursework: [
       "Deep Learning",

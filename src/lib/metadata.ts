@@ -14,7 +14,7 @@ export const SITE_TITLE = `${site.name} · ${site.role}`;
  * trimmed, since a hand-made sentence reads better than a truncated one.
  */
 export const SITE_DESCRIPTION =
-  "Graduate researcher at Istanbul Technical University in AI for cybersecurity: intrusion detection and LLM agent security. Full-stack engineer by background.";
+  "Turkcell Funded Researcher at Istanbul Technical University in AI for cybersecurity: intrusion detection, LLM agent security. Full-stack engineer by background.";
 
 /** Search engines' limit for a meta description (Bing flags 25 to 160). */
 const DESCRIPTION_MAX = 160;

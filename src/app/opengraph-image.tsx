@@ -80,7 +80,7 @@ export default async function Image() {
                 color: C.muted,
               }}
             >
-              Graduate researcher
+              Turkcell Funded Researcher
               <span style={{ margin: "0 10px" }}>·</span>
               {site.location}
             </div>

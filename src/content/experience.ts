@@ -6,6 +6,13 @@ export type Position = {
   end: string;
   /** Only when it differs from the company's own location. */
   location?: string;
+  /**
+   * An outside page that confirms the role, such as an official staff
+   * listing. Shown under the dates as a small "label ↗" link: evidence beside
+   * the claim, for a reader who wants to check it.
+   */
+  proof?: { label: string; href: string };
+  /** Empty is fine: the role then shows its title and dates alone. */
   bullets: string[];
 };
 
@@ -44,17 +51,37 @@ export type Service = {
  */
 export const companies: Company[] = [
   /*
-   * PARKED until the MRGuardAI position is confirmed. To restore, delete this
-   * comment's opening and closing lines; the entry is complete and leads the
-   * timeline, since it is the current role. It also becomes the "current
-   * employer" again for the header and the JSON-LD (both read end: "Present"),
-   * and <CurrentAffiliations /> already shows İTÜ once, not twice, when the
-   * job and the degree are at the same place.
+   * Three positions at İTÜ, one entry with all of them nested under it, the
+   * way Mazaka shows two roles. Ordered as the CV lists them: the funded
+   * position, then the MRGuardAI project, then teaching. Being end:
+   * "Present", this is the "current employer" for the header and the
+   * JSON-LD, and <CurrentAffiliations /> shows İTÜ once, not twice, since the
+   * degree is at the same place.
+   */
   {
     org: "Istanbul Technical University",
-    logo: "/logos/itu.png",
+    logo: "/logos/itu-crest.png",
     location: "İstanbul, Türkiye",
     positions: [
+      {
+        // The title exactly as the İTÜ staff card prints it, so a reader who
+        // follows the proof link sees the same words.
+        title: "Turkcell Funded Researcher",
+        employmentType: "Full-time",
+        start: "Nov. 2026",
+        end: "Present",
+        proof: {
+          label: "Listed on İTÜ",
+          href: "https://bbf.itu.edu.tr/en/staff/turkcell-research-assistants",
+        },
+        bullets: [
+          // Short enough to fit the 3-line clamp on a phone. "Full-time" is
+          // already on the line under the title, so it is not repeated here.
+          //   is a non-breaking space: it keeps "my M.S." together, so
+          // "M.S." never wraps onto a line of its own.
+          "R&D research as a Turkcell Research Scholar, funded under Turkcell’s agreement with İTÜ, alongside my M.S.",
+        ],
+      },
       {
         title: "Graduate Researcher, MRGuardAI project",
         employmentType: "Research",
@@ -67,9 +94,16 @@ export const companies: Company[] = [
           "Preparing agent behavior datasets for the first milestone, a JVM-based detection prototype",
         ],
       },
+      {
+        title: "Teaching Assistant",
+        employmentType: "Part-time",
+        start: "Nov. 2026",
+        end: "Present",
+        // Course and duties to come.
+        bullets: [],
+      },
     ],
   },
-  */
   {
     org: "Nextarp B.V.",
     logo: "/logos/nextarp.png",

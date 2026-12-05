@@ -1,0 +1,277 @@
+<!doctype html>
+<!--
+  The CV's source. `npm run resume` prints it to public/Sara_Abouroumia_Resume.pdf
+  with headless Chrome (see build.mjs), which the site serves and previews.
+
+  Rebuilt from the earlier LaTeX PDF, whose source was not in the repo. Same
+  layout: A4, Charter-style serif, small-caps headings over a navy rule. The
+  face is Charis SIL (Charter's design, SIL Open Font License), vendored in
+  fonts/ and cut down to Latin, because the original Bitstream Charter has no
+  dotted capital İ and printed "İTÜ" with a loose dot.
+
+  The site's src/content files follow this CV. Change both together.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sara Abouroumia, Resume</title>
+<style>
+  @font-face { font-family: "Charis"; src: url("fonts/Charis-Regular.ttf"); font-weight: 400; font-style: normal; }
+  @font-face { font-family: "Charis"; src: url("fonts/Charis-Italic.ttf"); font-weight: 400; font-style: italic; }
+  @font-face { font-family: "Charis"; src: url("fonts/Charis-Bold.ttf"); font-weight: 700; font-style: normal; }
+  @font-face { font-family: "Charis"; src: url("fonts/Charis-BoldItalic.ttf"); font-weight: 700; font-style: italic; }
+
+  /* The page box. Chrome reads size and margins from here when the build
+     asks it to prefer the CSS page size. */
+  @page { size: A4; margin: 14mm 20mm 14mm 20mm; }
+
+  :root {
+    /* Sampled from the earlier PDF's headings and rules. */
+    --navy: #2c4a7c;
+    --ink: #1a1a1a;
+  }
+
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    font-family: "Charis", serif;
+    font-size: 9.6pt;
+    line-height: 1.3;
+    color: var(--ink);
+    /* Real old-style kerning and ligatures, as TeX sets them. */
+    font-kerning: normal;
+    font-feature-settings: "kern", "liga";
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* ---- Header ---- */
+  header { text-align: center; margin-bottom: 6pt; }
+  .name {
+    margin: 0;
+    font-size: 19pt;
+    font-weight: 400;
+    /* Small caps from the font's own smcp glyphs, not shrunken capitals:
+       synthesized small caps come out too thin beside the full caps. */
+    font-variant: small-caps;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+  }
+  .tagline { margin: 3pt 0 0; }
+  .contact { margin: 1pt 0 0; }
+
+  /* ---- Sections ---- */
+  section { margin-top: 9pt; }
+  h2 {
+    /* Never the last line on a page: a heading belongs with its content. */
+    break-after: avoid;
+    margin: 0 0 5pt;
+    padding-bottom: 1.5pt;
+    border-bottom: 0.6pt solid var(--navy);
+    color: var(--navy);
+    font-size: 11.5pt;
+    font-weight: 400;
+    font-variant: small-caps;
+    letter-spacing: 0.02em;
+  }
+  p { margin: 0; }
+
+  /* ---- Entries: bold org / location, then italic role / dates ---- */
+  /* An entry may split across pages, but only between bullets: its org and
+     role lines stay with the first bullet, and no bullet is cut in half.
+     (Keeping whole entries together pushed the long Nextarp entry onto
+     page 2, leaving a third of page 1 empty and a third page of references.) */
+  .entry { margin-top: 6pt; }
+  .row { break-after: avoid; }
+  li { break-inside: avoid; }
+  .entry:first-of-type { margin-top: 0; }
+  .row { display: flex; justify-content: space-between; gap: 12pt; }
+  .row > :last-child { white-space: nowrap; text-align: right; }
+  .org { font-weight: 700; }
+  .role { font-style: italic; }
+  /* A second role under the same org: a little air, no repeated org line. */
+  .role-row + ul + .row, .role-row + .row { margin-top: 3pt; }
+
+  ul { margin: 2pt 0 0; padding-left: 13pt; }
+  li { margin: 0.8pt 0 0; padding-left: 1pt; }
+  li::marker { font-size: 0.9em; }
+  /* A grade's minus (A−). U+2212 is a maths operator with wide side bearings,
+     which set "A − )" apart; pulled in, it reads as one grade. */
+  .minus { margin: 0 -0.12em 0 -0.06em; }
+
+  /* ---- Skills: label column, then the list ---- */
+  .skills { display: grid; grid-template-columns: max-content 1fr; column-gap: 12pt; row-gap: 1pt; }
+  .skills dt { font-weight: 700; }
+  .skills dd { margin: 0; }
+
+  /* ---- References: three columns ---- */
+  .refs { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 12pt; break-inside: avoid; }
+  .refs b { display: block; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1 class="name">Sara Abouroumia</h1>
+  <p class="tagline">M.S. Student in Computer Engineering, Istanbul Technical University · Turkcell Research Scholar</p>
+  <p class="contact">
+    Istanbul, Türkiye ·
+    <a href="mailto:abouroumia26@itu.edu.tr">abouroumia26@itu.edu.tr</a> ·
+    <a href="https://www.linkedin.com/in/sara-abouroumia-7b5665210">linkedin.com/in/sara-abouroumia-7b5665210</a>
+  </p>
+</header>
+
+<section>
+  <h2>Research Interests</h2>
+  <p>Using artificial intelligence as a tool to address cybersecurity threats, including AI-driven network security, explainable and robust intrusion detection, 5G mobile network security, and the security of AI-generated code and agentic systems.</p>
+</section>
+
+<section>
+  <h2>Education</h2>
+
+  <div class="entry">
+    <div class="row"><span class="org">Istanbul Technical University (İTÜ)</span><span>Istanbul, Türkiye</span></div>
+    <div class="row role-row"><span class="role">M.S. in Computer Engineering (thesis track)</span><span class="role">2026 – present</span></div>
+    <ul>
+      <li>Turkcell Research Scholar: scholarship funded by Turkcell under its agreement with İTÜ.</li>
+      <li>Supervisor: Prof. Dr. Abdul Halim Zaim. Thesis focus: using AI to address cybersecurity threats, with an emphasis on intrusion detection and network security.</li>
+      <li>Current courses: Deep Learning, Machine Learning, Computer Networks, Special Topics in Computer Engineering.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="row"><span class="org">Abdullah Gül University (AGÜ)</span><span>Kayseri, Türkiye</span></div>
+    <div class="row role-row"><span class="role">B.S. in Computer Engineering, with honors (instruction in English)</span><span class="role">2019 – 2024</span></div>
+    <ul>
+      <li>GPA: 3.45 / 4.00. Final-year term GPAs of 3.80 and 4.00.</li>
+      <li>Relevant coursework: Network Security (A), Computer Networks (A<span class="minus">−</span>), Machine Learning in Python (A<span class="minus">−</span>), Probability and Statistics (A), Linear Algebra (A), Operating Systems (A), Computer Organization (A).</li>
+      <li>Capstone (A): <i>Diabetic Foot Ulcer Classification Using CNN Transfer Learning and TPU Acceleration</i>.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Research Experience</h2>
+
+  <div class="entry">
+    <div class="row"><span class="org">Istanbul Technical University</span><span>Istanbul, Türkiye</span></div>
+
+    <!-- Title exactly as the İTÜ staff page prints it. -->
+    <div class="row role-row"><span class="role">Turkcell Funded Researcher (full-time)</span><span class="role">Nov 2026 – present</span></div>
+    <ul>
+      <li>R&amp;D research as a Turkcell Research Scholar, funded under Turkcell’s agreement with İTÜ, alongside the M.S.</li>
+    </ul>
+
+    <div class="row role-row"><span class="role">Graduate Researcher, MRGuardAI project</span><span class="role">Oct 2026 – present</span></div>
+    <ul>
+      <li>Advisor: Doç. Dr. Mehmet Ali Ertürk. Research on managed-runtime security for LLM agents, detecting unsafe agent behavior by instrumenting the JVM and .NET runtimes.</li>
+      <li>Reviewed recent work on agent security, from tool-call guards to kernel-level monitors (eBPF), and narrowed the project’s novelty to the managed-runtime layer between them.</li>
+      <li>Drafted the 12-month research plan, with reference stacks on Spring AI (JDK 25) and Microsoft Agent Framework (.NET 10) and target venues including IEEE ICC 2027 workshops and IEEE PIMRC 2027.</li>
+      <li>Now preparing agent behavior datasets for the first milestone, a JVM-based detection prototype.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Teaching Experience</h2>
+
+  <div class="entry">
+    <div class="row"><span class="org">Istanbul Technical University</span><span>Istanbul, Türkiye</span></div>
+    <div class="row role-row"><span class="role">Teaching Assistant (part-time)</span><span class="role">Nov 2026 – present</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Professional Experience</h2>
+
+  <div class="entry">
+    <div class="row"><span class="org">Nextarp B.V.</span><span>Netherlands (remote)</span></div>
+    <div class="row role-row"><span class="role">Full Stack Software Engineer, Cloud and DevOps</span><span class="role">Jul 2024 – Oct 2026</span></div>
+    <ul>
+      <li>Architected, deployed and maintained full-stack web and mobile applications (Spring Boot, React, React Native) serving production traffic for training management and ERP systems, owning each system from design to production.</li>
+      <li>Built an agentic development lifecycle (ADLC) system of automated bots that handle code review, testing and a multi-stage security gate covering static analysis (SAST), secrets scanning and dependency vulnerability checks (SCA), authenticating to GCP without stored keys through Workload Identity Federation.</li>
+      <li>Engineered Spring Boot backend services and RESTful APIs integrating MySQL, Redis caching and Stripe payments, using efficient data access patterns for low latency under real load.</li>
+      <li>Set up CI/CD pipelines with Docker and GitHub Actions for zero-downtime deployments to GCP and Azure, and managed releases through Microsoft Partner Center, Google Play and the App Store.</li>
+      <li>Extended ERPNext/Frappe with custom modules and REST integrations, and developed Microsoft Word add-ins on .NET, onboarding quickly onto an unfamiliar stack.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="row"><span class="org">Outlier</span><span>Remote</span></div>
+    <div class="row role-row"><span class="role">AI Model Evaluator (freelance)</span><span class="role">2025</span></div>
+    <ul>
+      <li>Evaluated and wrote training data for large language models, including function-calling and code reasoning tasks; designed an original competitive programming problem for an evaluation assessment.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="row"><span class="org">MAZAKA</span><span>Kayseri, Türkiye</span></div>
+    <div class="row role-row"><span class="role">React Developer (part-time), previously Web Development Intern</span><span class="role">Jun 2022 – Dec 2023</span></div>
+    <ul>
+      <li>Developed React web applications; as an intern, built a React and Node.js application with JWT-based authentication.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Selected Projects</h2>
+
+  <div class="entry">
+    <div class="row"><span class="org">Security Gates for AI-Written Code</span><span>Aug 2026</span></div>
+    <div class="row role-row"><span class="role">micro1 Frontier Engineering Challenge</span><span></span></div>
+    <ul>
+      <li>Built a repository-onboarding agent and merge gates that check AI-generated code for security flaws, malicious content, insecure dependencies and regressions, ending in a sign-off report for a human reviewer. Evaluated on Python and TypeScript test repositories.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="row"><span class="org">Explainable AI for Network Intrusion Detection</span><span>Fall 2026</span></div>
+    <div class="row role-row"><span class="role">İTÜ Computer Networks course, paired paper project (in progress)</span><span></span></div>
+    <ul>
+      <li>Studying explainability methods for traffic classification and intrusion detection models.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="row"><span class="org">Medical Image Classification with CNNs</span><span>2023</span></div>
+    <div class="row role-row"><span class="role">AGÜ capstone project</span><span></span></div>
+    <ul>
+      <li>Classified diabetic foot ulcer images with CNN transfer learning, trained using TPU acceleration.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Technical Skills</h2>
+  <dl class="skills">
+    <dt>ML and data</dt><dd>Python, scikit-learn, CNNs and transfer learning, SQL</dd>
+    <dt>Security and cloud</dt><dd>SAST, SCA, secrets scanning, Workload Identity Federation, Docker, GitHub Actions, GCP, Azure</dd>
+    <dt>Software</dt><dd>Java (Spring Boot), C# (.NET), TypeScript, React, React Native, Next.js, Node.js, MySQL, Redis</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Leadership</h2>
+  <div class="entry">
+    <div class="row"><span class="org">Co-founder, Kayseri Social Run</span><span>Kayseri, Türkiye</span></div>
+    <ul>
+      <li>Co-founded a youth running community of more than 300 members and built its web platform (Next.js, Postgres, Vercel).</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Languages</h2>
+  <p>Arabic (native), English (fluent), Turkish (basic, conversational)</p>
+</section>
+
+<section>
+  <h2>References</h2>
+  <div class="refs">
+    <p><b>Prof. Dr. Abdul Halim Zaim</b>Istanbul Technical University<br>M.S. thesis supervisor<br>azaim@itu.edu.tr</p>
+    <p><b>Prof. Dr. Zafer Aydın</b>Abdullah Gül University<br>Head of Computer Engineering<br>zafer.aydin@agu.edu.tr</p>
+    <p><b>Asst. Prof. Abdulkadir Köse</b>Abdullah Gül University<br>Computer Engineering<br>abdulkadir.kose@agu.edu.tr</p>
+  </div>
+</section>
+
+</body>
+</html>

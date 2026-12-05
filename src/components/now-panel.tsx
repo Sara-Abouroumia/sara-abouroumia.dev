@@ -1,3 +1,4 @@
+import { ExternalIconButton } from "@/components/external-link";
 import { PROSE } from "@/components/section";
 import { type NowItem, now } from "@/content/about";
 import { formatMonth } from "@/lib/dates";
@@ -88,7 +89,27 @@ export function NowPanel() {
                 item.paused ? "text-muted" : "text-text-soft"
               }`}
             >
-              {item.text}
+              {/* The line stays plain text, a status; the arrow in its own
+                  box is the link. The box and the last word share a
+                  nowrap span, so on a phone they wrap together and the box
+                  is never left alone on a line. align-[-5px] centres the
+                  22px box on the 15px text, and -my-1 keeps it from
+                  making its line taller than the others. */}
+              {item.href ? (
+                <>
+                  {item.text.slice(0, item.text.lastIndexOf(" ") + 1)}
+                  <span className="whitespace-nowrap">
+                    {item.text.slice(item.text.lastIndexOf(" ") + 1)}
+                    <ExternalIconButton
+                      href={item.href}
+                      label={`${item.text}: see the listing`}
+                      className="-my-1 ml-2 align-[-5px]"
+                    />
+                  </span>
+                </>
+              ) : (
+                item.text
+              )}
               {item.paused ? (
                 <span className="ml-2 inline-block rounded-[3px] border border-border px-1.5 py-px align-[1px] font-semibold text-[10.5px] text-muted uppercase leading-snug tracking-[0.06em]">
                   Paused

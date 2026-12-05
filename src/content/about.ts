@@ -13,13 +13,13 @@
  * more than the number of times "I" appears.
  */
 export const bio = [
-  "I'm a thesis-track M.S. student in Computer Engineering at Istanbul Technical University, working with Prof. Dr. Abdul Halim Zaim on AI for cybersecurity. My thesis focuses on intrusion detection and network security, and in particular on models that can explain their decisions and hold up when someone is trying to fool them.",
-  // Describes the work, not a title: the MRGuardAI position is not confirmed
-  // yet (its Experience entry is parked in experience.ts). "Scoping phase" is
-  // the standard term for a project still defining its question, so this
-  // stays true whichever way the position goes. Said once: "early-stage",
-  // "initial stages" and "scoping" all name the same thing.
-  "Alongside the thesis, I'm exploring MRGuardAI, an İTÜ research project on detecting unsafe behavior in LLM agents by monitoring what happens inside the JVM and .NET runtimes. The project is in its scoping phase: reviewing the literature on agent security and shaping the research plan.",
+  // The role leads, since it is the current position and what the header's
+  // Turkcell badge refers to; the degree follows in the same sentence, so the
+  // opening still stands alone for readers who never press "… more".
+  "I'm a Turkcell Funded Researcher at Istanbul Technical University, doing full-time R&D as a Turkcell Research Scholar alongside a thesis-track M.S. in Computer Engineering. My thesis, with Prof. Dr. Abdul Halim Zaim, is on AI for cybersecurity: intrusion detection and network security, and in particular models that can explain their decisions and hold up when someone is trying to fool them. I also teach at İTÜ as a part-time Teaching Assistant.",
+  // The project leads, not "I": the paragraph above already opens with "I'm".
+  // Where it stands goes last, matching the Now panel's line.
+  "MRGuardAI, an İTÜ research project with Doç. Dr. Mehmet Ali Ertürk, is where my work on LLM agent security happens: detecting unsafe agent behavior by monitoring what happens inside the JVM and .NET runtimes. With the research plan drafted, I'm now preparing agent behavior datasets for its first milestone, a JVM-based detection prototype.",
   "Before grad school, I spent over two years as a full-stack and cloud engineer at Nextarp B.V., a startup based in the Netherlands, owning systems from design to production: Spring Boot backends, React and React Native apps, CI/CD on GCP and Azure, and releases to the app stores. The highlight was an agentic development pipeline with automated code review, testing, and a security gate (SAST, secrets scanning, dependency checks), and it's a big part of what drew me to security research.",
   // An invitation, not a search: "welcome" says the door is open without
   // saying anyone is waiting at it. Collaborations lead; roles are implied by
@@ -41,6 +41,12 @@ export type NowItem = {
   /** Which mark leads the line. See NOW_ICONS in <NowPanel />. */
   icon: "code" | "study" | "award";
   text: string;
+  /**
+   * An outside page that confirms the line, such as an official listing.
+   * The text becomes a link to it, marked ↗ as leaving the site. Only for
+   * evidence a reader might want to check, not for every line.
+   */
+  href?: string;
   /**
    * Something started and set aside, not abandoned and not active. Shown in
    * the same list so the card stays honest about what is NOT moving, with a
@@ -70,18 +76,23 @@ export type NowItem = {
  * can disagree.
  */
 export const now = {
-  updated: "2026-11",
+  updated: "2026-12",
   items: [
     {
       icon: "code",
-      // Matches the bio: the project is in scoping, so the line names that
-      // stage rather than prototype work that has not started.
-      text: "Scoping MRGuardAI, an early-stage İTÜ project on runtime security for LLM agents",
+      // Matches the bio and the CV: datasets now, the prototype next.
+      text: "Preparing datasets for MRGuardAI, runtime security for LLM agents",
     },
     {
       // İTÜ with the Turkish dotted capital İ (U+0130) and Ü (U+00DC).
       icon: "study",
       text: "Turkcell Funded Researcher at İTÜ",
+      // The İTÜ faculty staff page, where the card carries this same title.
+      href: "https://bbf.itu.edu.tr/en/staff/turkcell-research-assistants",
+    },
+    {
+      icon: "study",
+      text: "Part-time Teaching Assistant at İTÜ",
     },
     {
       icon: "award",
